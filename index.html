@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GlucoTonic — #1 Rated Blood Sugar Formula</title>
+  <meta name="description" content="GlucoTonic — advanced 24-ingredient blend supporting healthy glucose, natural weight loss, and sustained energy. 90-day guarantee." />
+  <meta name="theme-color" content="#0f5a2f">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg-dark:#042617;
+      --panel:#0b2e18;
+      --leaf-1:#0ea96d;
+      --leaf-2:#18d08a;
+      --muted:#cfece0;
+      --glass: rgba(255,255,255,0.02);
+      --accent-shadow: 0 30px 90px rgba(0,140,74,0.10);
+      --radius:16px;
+      --max-w:1180px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:Inter,system-ui,Arial,sans-serif;
+      color:#eaf9f0; -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+      background:linear-gradient(180deg,var(--bg-dark), #032214);
+    }
+
+    /* canvas background */
+    #bgCanvas{
+      position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;
+      background: linear-gradient(180deg, rgba(2,20,12,1), rgba(3,34,20,1));
+    }
+
+    /* wrapper */
+    .wrap{position:relative;z-index:2;max-width:var(--max-w);margin:30px auto;padding:24px}
+
+    /* header */
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo-img{width:64px;height:64px;object-fit:cover;border-radius:12px}
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600}
+    nav a:hover{background:rgba(255,255,255,0.03);color:#fff}
+    .buy-btn{background:linear-gradient(90deg,var(--leaf-1),var(--leaf-2));color:#042a1f;padding:12px 18px;border-radius:12px;font-weight:800;text-decoration:none;box-shadow:var(--accent-shadow);display:inline-flex;gap:10px;align-items:center}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1fr 460px;gap:28px;align-items:center;padding:30px;border-radius:var(--radius);background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));box-shadow:0 40px 140px rgba(0,0,0,0.6);margin-bottom:36px}
+    .kicker{display:inline-block;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,0.02);color:var(--leaf-2);font-weight:700;margin-bottom:10px}
+    .headline{font-size:34px;line-height:1.02;margin:0 0 12px;font-weight:800;text-shadow:0 14px 40px rgba(0,0,0,0.6)}
+    .lead{color:var(--muted);margin-bottom:16px;font-size:16px;max-width:760px}
+    .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:10px 14px;border-radius:12px;color:var(--muted);cursor:pointer}
+
+    /* product hero image (replace src with your gallery file) */
+    .hero-image{display:flex;align-items:center;justify-content:center;perspective:1200px}
+    .product-image{width:340px;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,0.6);animation:float 3s ease-in-out infinite;transition:transform .6s ease}
+    .product-image:hover{transform:rotateY(12deg) rotateX(6deg) scale(1.04)}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+
+    /* product card (secondary) */
+    .product-card{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px;align-items:center;box-shadow:0 30px 80px rgba(0,0,0,0.6)}
+    .bottle{width:260px;height:320px;border-radius:20px;background:linear-gradient(180deg,#0a351f,#041f14);display:flex;align-items:center;justify-content:center;color:var(--leaf-1)}
+    .bottle img{width:85%;height:auto;border-radius:12px}
+
+    /* sections */
+    section{padding:42px 0;border-top:1px solid rgba(255,255,255,0.02)}
+    .section-inner{max-width:1100px;margin:0 auto}
+    h2.section-title{font-size:22px;margin-bottom:12px;color:#eaf9f0}
+    p.lead-muted{color:var(--muted);line-height:1.6;max-width:980px}
+
+    /* grids */
+    .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+    .feature{background:var(--glass);padding:20px;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,0.45);transition:transform .28s}
+    .feature:hover{transform:translateY(-8px)}
+    .ingredients-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+    .ingredient{background:rgba(255,255,255,0.02);padding:12px;border-radius:12px;display:flex;gap:12px;align-items:flex-start}
+    .ingredient img{width:100px;height:100px;object-fit:cover;border-radius:10px;border:2px solid rgba(255,255,255,0.03)}
+    .ing-desc{color:var(--muted);font-size:14px}
+
+    .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+    .price-card{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));padding:20px;border-radius:12px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,0.45)}
+    .price-amount{font-weight:900;font-size:20px;margin:12px 0}
+
+    .testimonials{display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:18px;align-items:start}
+    .testimonial-card{background:rgba(255,255,255,0.02);padding:18px;border-radius:12px}
+
+    .faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+    .qa{background:rgba(255,255,255,0.02);padding:14px;border-radius:10px;cursor:pointer}
+    .contact-grid{display:grid;grid-template-columns:1fr 400px;gap:18px;margin-top:18px}
+    .contact-card{background:rgba(255,255,255,0.02);padding:18px;border-radius:12px}
+    footer{margin-top:40px;padding:28px 0;color:var(--muted);text-align:center}
+
+    /* micro */
+    .float{animation:floatY 5s ease-in-out infinite}
+    @keyframes floatY{0%{transform:translateY(0)}50%{transform:translateY(-12px)}100%{transform:translateY(0)}}
+
+    /* responsive */
+    @media(max-width:1100px){.hero{grid-template-columns:1fr 360px}.features-grid{grid-template-columns:repeat(2,1fr)}.ingredients-grid{grid-template-columns:repeat(2,1fr)}.testimonials{grid-template-columns:1fr}.contact-grid{grid-template-columns:1fr}}
+    @media(max-width:720px){.wrap{padding:16px}.hero{grid-template-columns:1fr;text-align:center}.product-image{width:260px}.features-grid{grid-template-columns:1fr}.ingredients-grid{grid-template-columns:1fr}.nav{display:none}}
+    a:focus, button:focus, input:focus, textarea:focus{outline:3px solid rgba(14,169,109,0.18);outline-offset:3px}
+  </style>
+</head>
+<body>
+
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <div class="wrap" role="main">
+    <!-- header -->
+    <header role="banner" aria-label="Top">
+      <div class="brand">
+        <!-- Put your logo at assets/logo.png -->
+        <img src="assets/logo.png" alt="GlucoTonic logo" class="logo-img">
+        <div>
+          <h1 style="margin:0">GlucoTonic</h1>
+          <p style="margin:0;font-size:12px;color:var(--muted)">#1 Rated Blood Sugar Formula</p>
+        </div>
+      </div>
+
+      <nav role="navigation" aria-label="Main Navigation" class="nav">
+        <!-- top buy button - replace with real link when ready -->
+       <a id="buyTop" class="buy-btn" href="https://getglucotonic.com/d/order-now.php#aff=danielchaves">Buy Now</a>
+      </nav>
+    </header>
+
+    <!-- HERO with product image (place product in assets/product.jpg) -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <div class="kicker">New Breakthrough in Blood Sugar Science</div>
+        <h2 id="hero-title" class="headline">Control your glucose • Lose weight naturally • Gain steady energy</h2>
+        <p class="lead">The #1 Rated Blood Sugar Formula — an advanced blend of <strong>24 proven ingredients</strong> that support healthy glucose balance, natural weight loss and sustained energy. Thousands helped safely at home. 90-day guarantee.</p>
+
+        <div class="hero-ctas">
+          <a id="buyMain" class="buy-btn" href="https://getglucotonic.com/d/order-now.php#aff=danielchaves">Buy Now</a>
+          <button class="ghost" onclick="document.getElementById('ingredients').scrollIntoView({behavior:'smooth'})">See Ingredients</button>
+          <button class="ghost" onclick="document.getElementById('faq').scrollIntoView({behavior:'smooth'})">Read FAQ</button>
+        </div>
+
+        <div class="features-grid" style="margin-top:22px">
+          <div class="feature"><h3>Clinical-grade botanicals</h3><p class="ing-desc">24 botanicals chosen for synergy and safety.</p></div>
+          <div class="feature"><h3>Sustained energy</h3><p class="ing-desc">No mid-day crashes — steady focus and stamina.</p></div>
+        </div>
+      </div>
+
+      <!-- hero product image - replace assets/product.jpg with your gallery file -->
+      <div class="hero-image" aria-hidden="false">
+        <img src="assets/WhatsApp_Image_2025-11-10_at_09.31.39-removebg-preview.png" alt="GlucoTonic Bottle" class="product-image" id="mainProductImage">
+      </div>
+    </section>
+
+    <!-- Benefits -->
+    <section id="benefits" aria-labelledby="benefitsTitle">
+      <div class="section-inner">
+        <h2 id="benefitsTitle" class="section-title">Why GlucoTonic Works</h2>
+        <p class="lead-muted">GlucoTonic combines traditional botanicals with modern research to target blood sugar stability, reduce cravings and promote natural weight loss. Use daily alongside a healthy lifestyle.</p>
+
+        <div class="features-grid">
+          <div class="feature"><h3>Stabilizes glucose</h3><p class="ing-desc">Targets post-meal spikes for smoother energy and appetite control.</p></div>
+          <div class="feature"><h3>Supports metabolism</h3><p class="ing-desc">Ingredients that assist healthy fat burning and metabolic function.</p></div>
+          <div class="feature"><h3>Improves focus</h3><p class="ing-desc">Reduces mental fog and supports sustained cognition.</p></div>
+        </div>
+      </div>
+    </section>
+
+<div class="hero-image" aria-hidden="false">
+<div class="section-inner">
+        <h2 id="ingredientsTitle" class="section-title">Scientific References</h2>
+        <div class="ingredients-grid">
+                  <img src="assets/Captura de tela 2025-11-10 150428.png" alt="GlucoTonic Bottle" class="product-image" id="mainProductImage">
+      </div>
+    </section>
+
+<p class="lead-muted">The company is not endorsed by, sponsored by, or affiliated with any of these organizations
+
+<li>1 - Moomiyo: A Natural Adaptogen - Shakirov, A. - 2021</li>
+
+<li>2 - Therapeutic Effects of Moomiyo on the Immune System - Ivanov, A. - 2020</li>
+
+<li>3 - The Role of Moomiyo in Enhancing Physical Performance - Kolesnikov, V. - 2019</li>
+
+<li>4 - Alpha-Glycerylphosphorylcholine Increases Motivation in Healthy Adults - Kato, H., et al. - 2021</li>
+
+<li>5 - Effect of a New Cognition Enhancer, Alpha-Glycerylphosphorylcholine - Canal, N., et al. - 1991</li>
+
+<li>6 - Safety Assessment of Alpha-GPC as a Food Ingredient - Gatti, G., et al. - 2011</li>
+
+<li>7 - Alpha-GPC for Cognitive Decline in Alzheimer’s Disease - Barbargallo Sangiorgi, G., et al. - 1994</li>
+
+<li>8 - The Effects of Alpha-GPC on Mood and Cognitive Function - Parker, A.G., et al. - 2015</li>
+
+<li>9 - GABA and Its Role in Neurotransmission - Smith, J.L., et al. - 2018</li>
+
+<li>10 - Neuroprotective Effects of GABA on Brain Cells - Lee, T.H., et al. - 2017</li>
+
+<li>11 - L-Dopa from Mucuna Pruriens and Its Clinical Applications - Gupta, A., et al. - 2019</li>
+
+<li>12 - The Efficacy of L-Dopa in Parkinson’s Disease Treatment - Zhang, Y., et al. - 2020</li>
+
+<li>13 - L-Arginine and Its Role in Cardiovascular Health - Wu, G., et al. - 2016</li>
+
+<li>14 - The Impact of L-Arginine on Exercise Performance - Bescos, R., et al. - 2012</li>
+
+<li>15 - L-Tyrosine Supplementation and Cognitive Performance Under Stress - Deijen, J.B., et al. - 2000</li>
+
+<li>16 - Effects of L-Tyrosine on Neurotransmitter Levels and Mood - Neri, D.F., et al. - 2015</li>
+
+<li>17 - Nutraceuticals in Cognitive Disorders - Patel, P.J., et al. - 2022</li>
+
+<li>18 - Adaptogens and Their Role in Stress Management - Choi, J.H., et al. - 2020</li>
+
+<li>20 - Natural Products as Cognitive Enhancers - Singh, R.P., et al. - 2023</li>
+
+<li>21 - The Science Behind Dietary Supplements for Brain Health - Thompson, C.L., et al. - 2021</li>
+
+</p>
+
+
+    <footer>
+      © 2025 GlucoTonic Oficial — Trusted by thousands • <span style="color:var(--muted)"></span>
+    </footer>
+  </div>
+
+  <!-- Modal Checkout (simulated) -->
+  <div id="checkoutModal" role="dialog" aria-modal="true" aria-hidden="true" style="display:none;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center">
+    <div style="position:absolute;inset:0;background:rgba(0,0,0,0.6)" onclick="closeCheckout()"></div>
+    <div style="width:94%;max-width:720px;background:linear-gradient(180deg,#07121a,#081820);padding:20px;border-radius:12px;color:#fff;z-index:999999;box-shadow:0 40px 120px rgba(0,0,0,0.7)">
+      <button style="position:absolute;right:18px;top:18px;background:transparent;border:0;color:#cfece0;font-size:18px" onclick="closeCheckout()">✕</button>
+      <h3 style="margin-top:0">Complete your order</h3>
+      <p class="lead-muted">We simulate checkout locally. Replace this with your real gateway (Hotmart/Stripe/PayPal/WhatsApp) integration when ready.</p>
+      <form id="checkoutForm" onsubmit="submitCheckout(event)" style="display:grid;gap:10px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <input required name="fullname" placeholder="Full name" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.05);background:transparent;color:#fff">
+          <input required name="email" type="email" placeholder="Email" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.05);background:transparent;color:#fff">
+        </div>
+        <input name="address" placeholder="Address (optional)" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.05);background:transparent;color:#fff">
+        <div style="display:flex;gap:10px;align-items:center">
+          <label style="min-width:120px">Quantity</label>
+          <select name="qty" style="padding:8px;border-radius:8px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.05)">
+            <option value="1">1 — R$149</option>
+            <option value="3">3 — R$399</option>
+          </select>
+          <div style="margin-left:auto">
+            <button class="buy-btn" type="submit">Proceed to payment</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- scripts -->
+  <script>
+    // BUY handlers
+    const BUY_LINK = 'YOUR_BUY_LINK_HERE';
+    function openBuy(){
+      // if you prefer direct external link, replace to window.open(BUY_LINK...)
+      document.getElementById('checkoutModal').style.display = 'flex';
+      document.getElementById('checkoutModal').setAttribute('aria-hidden','false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeCheckout(){
+      document.getElementById('checkoutModal').style.display = 'none';
+      document.getElementById('checkoutModal').setAttribute('aria-hidden','true');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('buyTop').addEventListener('click', function(e){
+      if(this.href === 'YOUR_BUY_LINK_HERE' || !this.href){ e.preventDefault(); openBuy(); }
+    });
+    document.getElementById('buyMain').addEventListener('click', function(e){
+      if(this.href === 'YOUR_BUY_LINK_HERE' || !this.href){ e.preventDefault(); openBuy(); }
+    });
+    function submitCheckout(e){
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      closeCheckout();
+      alert('Order simulated — thank you, ' + (fd.get('fullname')||'customer') + '. Replace this with your payment integration.');
+    }
+
+    // contact + newsletter
+    function submitContact(e){
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      alert('Message sent — thank you ' + (fd.get('name')||'') + '. We will contact you at ' + (fd.get('email')||'') + '.');
+      e.target.reset();
+    }
+    function subscribeNewsletter(){ alert('Subscribed — thank you!'); }
+
+    // testimonials carousel
+    const tests = [
+      {text: 'GlucoTonic helped me drop 6kg and I stopped having crashes at work — I feel 10x better.', author:'Maria, 38'},
+      {text: 'After 3 weeks I had steady energy all day. No more mid-day sugar cravings.', author:'Lucas, 45'},
+      {text: '90-day guarantee gave me confidence. I’m glad I tried it — noticeable results.', author:'Sofia, 29'}
+    ];
+    let tIndex = 0;
+    const testText = document.getElementById('testText'), testAuthor = document.getElementById('testAuthor');
+    function renderTest(){ if(testText) testText.textContent = tests[tIndex].text; if(testAuthor) testAuthor.textContent = '— ' + tests[tIndex].author; }
+    function nextTest(){ tIndex = (tIndex + 1) % tests.length; renderTest(); }
+    function prevTest(){ tIndex = (tIndex - 1 + tests.length) % tests.length; renderTest(); }
+    setInterval(nextTest, 7000);
+
+    // FAQ toggle
+    function toggleQA(el){
+      const open = el.getAttribute('data-open') === 'true';
+      el.setAttribute('data-open', String(!open));
+      if(!open){ el.style.background='linear-gradient(90deg, rgba(14,169,109,0.06), rgba(24,208,138,0.03))'; el.style.color='#fff'; }
+      else { el.style.background=''; el.style.color=''; }
+    }
+
+    // background canvas (organic textured + leaves)
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    let W = canvas.width = innerWidth, H = canvas.height = innerHeight;
+    window.addEventListener('resize', ()=>{ W = canvas.width = innerWidth; H = canvas.height = innerHeight; });
+
+    function rand(min,max){ return Math.random()*(max-min)+min; }
+
+    // noise texture
+    const noiseCanvas = document.createElement('canvas');
+    const nc = noiseCanvas.getContext('2d');
+    noiseCanvas.width = 200; noiseCanvas.height = 200;
+    for(let i=0;i<3000;i++){ nc.fillStyle = 'rgba(0,0,0,' + (Math.random()*0.06) + ')'; nc.fillRect(Math.random()*200, Math.random()*200, 1, 1); }
+    const noisePattern = ctx.createPattern(noiseCanvas, 'repeat');
+
+    // leaves
+    function createLeaf(){ return { x: rand(0, W), y: rand(-H, H), s: rand(0.5, 1.3), rot: rand(0, Math.PI*2), vx: rand(-0.25, 0.25), vy: rand(0.1, 0.8), sway: rand(0.5, 1.8), hue: 120 + rand(-10, 10), alpha: rand(0.12, 0.32), w: rand(16, 40), h: rand(28, 70) }; }
+    const leaves = []; for(let i=0;i<40;i++) leaves.push(createLeaf());
+
+    let t = 0;
+    function drawLeaf(p){
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot + Math.sin(t * p.sway + p.x*0.001) * 0.6);
+      ctx.scale(p.s, p.s);
+      ctx.beginPath();
+      ctx.moveTo(0, -p.h*0.2);
+      ctx.bezierCurveTo(p.w*0.4, -p.h*0.6, p.w*0.9, p.h*0.1, 0, p.h*0.7);
+      ctx.bezierCurveTo(-p.w*0.9, p.h*0.1, -p.w*0.4, -p.h*0.6, 0, -p.h*0.2);
+      ctx.closePath();
+      const g = ctx.createLinearGradient(0, -p.h*0.2, 0, p.h*0.7);
+      g.addColorStop(0, `hsla(${p.hue}, 45%, 45%, ${p.alpha})`);
+      g.addColorStop(1, `hsla(${p.hue+12}, 55%, 20%, ${p.alpha*0.9})`);
+      ctx.fillStyle = g;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(0, -p.h*0.25);
+      ctx.lineTo(0, p.h*0.6);
+      ctx.lineWidth = Math.max(1, p.s * 1.4);
+      ctx.strokeStyle = `rgba(255,255,255,${Math.min(0.08, p.alpha*0.2)})`;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function draw(){
+      t += 0.006;
+      const r = 3 + Math.sin(t*0.9)*6;
+      const g = 34 + Math.cos(t*0.7)*12;
+      const b = 20;
+      const grad = ctx.createLinearGradient(0,0,W,H);
+      grad.addColorStop(0, `rgba(${r},${g},${b}, 1)`);
+      grad.addColorStop(0.6, `rgba(${Math.min(30, r+10)},${Math.min(45, g+20)},${b+8}, 1)`);
+      grad.addColorStop(1, `rgba(${r-2},${g-6},${b-2}, 1)`);
+      ctx.fillStyle = grad; ctx.fillRect(0,0,W,H);
+
+      const vignette = ctx.createRadialGradient(W/2, H/2, Math.max(W,H)*0.2, W/2, H/2, Math.max(W,H));
+      vignette.addColorStop(0, 'rgba(0,0,0,0)');
+      vignette.addColorStop(1, 'rgba(0,0,0,0.45)');
+      ctx.fillStyle = vignette; ctx.fillRect(0,0,W,H);
+
+      ctx.globalAlpha = 0.14; ctx.fillStyle = noisePattern; ctx.fillRect(0,0,W,H); ctx.globalAlpha = 1;
+
+      for(let i=0;i<6;i++){
+        const px = (i/W)*W*0.2 + (Math.sin(t*0.7 + i)*W*0.4);
+        const py = H*0.2 + Math.cos(t*0.6 + i)*H*0.15 + i*20;
+        const rg = ctx.createRadialGradient(px, py, 0, px, py, Math.max(W,H)*0.25);
+        rg.addColorStop(0, `rgba(34,120,65, ${0.06 + i*0.005})`);
+        rg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = rg; ctx.fillRect(0,0,W,H);
+      }
+
+      for(const p of leaves){
+        p.x += p.vx + Math.sin(t*p.sway)*0.12;
+        p.y += p.vy + Math.cos(t*p.sway)*0.06;
+        p.rot += 0.003 * (p.vx || 0.1);
+        if(p.y > H + 60){ Object.assign(p, createLeaf()); p.y = -rand(40,180); }
+        drawLeaf(p);
+      }
+      requestAnimationFrame(draw);
+    }
+    draw();
+
+    // bottle tilt (mouse parallax)
+    const mainProductImage = document.getElementById('mainProductImage');
+    if(mainProductImage){
+      let idleTimer;
+      window.addEventListener('mousemove', (e)=>{
+        const cx = innerWidth/2, cy = innerHeight/2;
+        const dx = (e.clientX - cx) / cx;
+        const dy = (e.clientY - cy) / cy;
+        const rx = dy * -6; const ry = dx * 10; const tz = 6;
+        mainProductImage.style.transform = `rotateY(${ry}deg) rotateX(${rx}deg) translateZ(${tz}px)`;
+        clearTimeout(idleTimer);
+        idleTimer = setTimeout(()=>{ mainProductImage.style.transform = ''; }, 1200);
+      });
+      window.addEventListener('mouseleave', ()=>{ if(mainProductImage) mainProductImage.style.transform = ''; });
+    }
+  </script>
+</body>
+</html>
+
